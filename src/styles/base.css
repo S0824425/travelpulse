@@ -1,0 +1,220 @@
+@import './tokens.css';
+
+/* ── Сброс ──────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tp-font);
+  font-size: var(--tp-fs-base);
+  line-height: 1.5;
+  color: var(--tp-ink);
+  background: var(--tp-page);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Доступность ────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 3px solid var(--tp-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tp-skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: #fff;
+  color: var(--tp-blue);
+  font-weight: 600;
+  border-radius: var(--tp-radius-sm);
+  box-shadow: var(--tp-shadow-lg);
+  transition: top 0.15s ease;
+}
+
+.tp-skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Раскладка ──────────────────────────────────────────────────────────── */
+
+.tp-container {
+  width: 100%;
+  max-width: var(--tp-container);
+  margin: 0 auto;
+  padding: 0 var(--tp-gutter);
+}
+
+/* Единый стиль кнопок ────────────────────────────────────────────────────── */
+
+.tp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--tp-radius-pill);
+  padding: 11px 22px;
+  font-size: var(--tp-fs-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  min-height: 44px;
+}
+
+.tp-btn--primary {
+  background: var(--tp-orange);
+  color: #fff;
+}
+
+.tp-btn--primary:hover {
+  background: var(--tp-orange-600);
+}
+
+.tp-btn--blue {
+  background: var(--tp-blue);
+  color: #fff;
+}
+
+.tp-btn--blue:hover {
+  background: var(--tp-blue-600);
+}
+
+.tp-btn--ghost {
+  background: #fff;
+  color: var(--tp-blue);
+  border-color: var(--tp-line);
+}
+
+.tp-btn--ghost:hover {
+  border-color: var(--tp-blue);
+  background: var(--tp-blue-50);
+}
+
+.tp-btn--quiet {
+  background: transparent;
+  color: var(--tp-ink-2);
+  border-color: transparent;
+  padding: 8px 12px;
+}
+
+.tp-btn--quiet:hover {
+  background: var(--tp-surface-2);
+  color: var(--tp-ink);
+}
+
+.tp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Карточки ───────────────────────────────────────────────────────────────── */
+
+.tp-card {
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+}
+
+/* Секции главной ─────────────────────────────────────────────────────────── */
+
+.tp-section {
+  padding: 44px 0;
+}
+
+.tp-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.tp-section__title {
+  font-size: var(--tp-fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tp-ink);
+}
+
+.tp-link {
+  color: var(--tp-blue);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--tp-fs-sm);
+}
+
+.tp-link:hover {
+  text-decoration: underline;
+}

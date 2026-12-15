@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+.npm-cache
+*.local
+.DS_Store
+*.log
+*.tmpdir
+coverage
+.vscode/*
+!.vscode/extensions.json
