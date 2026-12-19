@@ -120,7 +120,7 @@ function dateWindowError(startDate: string, endDate: string): string | null {
 
 function windowText(startDate: string, endDate: string): string {
   if (startDate === endDate) return formatDayMonth(startDate)
-  return `${formatDayMonth(startDate)} — ${formatDayMonth(endDate)}`
+  return `${formatDayMonth(startDate)} - ${formatDayMonth(endDate)}`
 }
 
 /** номер выбирается только внутри выбранного отеля */
@@ -131,7 +131,7 @@ export function evaluateRoom(config: TripConfig, roomId: string): OptionState {
   if (!config.hotelId) {
     return {
       status: 'incompatible',
-      reason: 'Сначала выберите отель — номера показываются для конкретного отеля',
+      reason: 'Сначала выберите отель - номера показываются для конкретного отеля',
     }
   }
   const hotel = getHotel(config.hotelId)
@@ -146,7 +146,7 @@ export function evaluateRoom(config: TripConfig, roomId: string): OptionState {
   if (config.guests > room.maxGuests) {
     return {
       status: 'incompatible',
-      reason: `Номер рассчитан максимум на ${room.maxGuests} гостя — выберите больший номер`,
+      reason: `Номер рассчитан максимум на ${room.maxGuests} гостя - выберите больший номер`,
     }
   }
   return rowState(config.roomTypeId === roomId)
@@ -160,7 +160,7 @@ export function evaluateMealPlan(config: TripConfig, mealId: string): OptionStat
   if (!config.hotelId) {
     return {
       status: 'incompatible',
-      reason: 'Сначала выберите отель — питание зависит от отеля',
+      reason: 'Сначала выберите отель - питание зависит от отеля',
     }
   }
   const hotel = getHotel(config.hotelId)
@@ -411,7 +411,7 @@ export function calculatePrice(config: TripConfig): PriceBreakdown {
     if (state.status !== 'incompatible') {
       const amount = flight.price * guests
       lines.push({
-        label: `Перелёт ${flight.fromCity} — ${flight.toCity}`,
+        label: `Перелёт ${flight.fromCity} - ${flight.toCity}`,
         detail: `${money(flight.price)} × ${guests} чел. (туда-обратно)`,
         amount,
       })

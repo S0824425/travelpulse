@@ -41,7 +41,7 @@ const hasDestination = computed(() => Boolean(props.store.config.value.destinati
     :conflicted="store.summary.value.conflicts.some((c) => c.category === 'transport')"
   >
     <p v-if="!hasDestination" class="empty-state">
-      Сначала выберите направление — тогда появятся доступные рейсы.
+      Сначала выберите направление - тогда появятся доступные рейсы.
     </p>
 
     <p v-else-if="options.length === 0" class="empty-state">
@@ -61,7 +61,7 @@ const hasDestination = computed(() => Boolean(props.store.config.value.destinati
           <span>{{ flight.fromCity }} → {{ flight.toCity }}</span>
         </span>
         <span class="transport__row transport__row--times">
-          <span>{{ flight.departTime }} — {{ flight.arriveTime }}</span>
+          <span>{{ flight.departTime }} - {{ flight.arriveTime }}</span>
           <span class="transport__dot" aria-hidden="true">·</span>
           <span>в пути {{ durationText(flight.durationMin) }}</span>
           <span class="transport__dot" aria-hidden="true">·</span>

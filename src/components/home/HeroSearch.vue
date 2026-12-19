@@ -80,7 +80,7 @@ function applyChip(chip: string) {
           <label for="hero-from">Выберите даты</label>
           <div class="hero__input hero__input--dates">
             <input id="hero-from" v-model="dateFrom" type="date" aria-label="Дата заезда" />
-            <span aria-hidden="true">—</span>
+            <span aria-hidden="true">-</span>
             <input v-model="dateTo" type="date" aria-label="Дата выезда" />
           </div>
         </div>

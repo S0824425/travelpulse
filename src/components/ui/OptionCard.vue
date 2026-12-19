@@ -51,7 +51,7 @@ function onClick() {
           <span class="opt__title">
             {{ label }}
             <span class="tp-sr-only">
-              {{ state.status === 'incompatible' ? ' — недоступно' : state.status === 'selected' ? ' — выбрано' : '' }}
+              {{ state.status === 'incompatible' ? ' - недоступно' : state.status === 'selected' ? ' - выбрано' : '' }}
             </span>
           </span>
           <slot name="aside" />

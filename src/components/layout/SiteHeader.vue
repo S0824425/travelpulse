@@ -30,7 +30,7 @@ function toggleMenu() {
 <template>
   <header class="hdr">
     <div class="tp-container hdr__inner">
-      <RouterLink to="/" class="hdr__logo" aria-label="TravelPulse — на главную">
+      <RouterLink to="/" class="hdr__logo" aria-label="TravelPulse - на главную">
         <TravelPulseLogo />
       </RouterLink>
 

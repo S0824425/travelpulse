@@ -76,28 +76,28 @@ function fixConflict(id: string) {
     <dl class="sum__params">
       <div class="sum__param">
         <dt>Направление</dt>
-        <dd>{{ destination ? destination.label : '—' }}</dd>
+        <dd>{{ destination ? destination.label : '-' }}</dd>
       </div>
       <div class="sum__param">
         <dt>Даты</dt>
         <dd>
           <template v-if="summary.nights > 0">
-            {{ formatFullDate(config.startDate) }} — {{ formatFullDate(config.endDate) }}<br />
+            {{ formatFullDate(config.startDate) }} - {{ formatFullDate(config.endDate) }}<br />
             <span class="sum__muted">{{ nightsLabel(summary.nights) }} · {{ guestsLabel(summary.guests) }}</span>
           </template>
-          <template v-else>—</template>
+          <template v-else>-</template>
         </dd>
       </div>
       <div class="sum__param">
         <dt>Транспорт</dt>
         <dd>
           <template v-if="summary.flight">{{ summary.flight.airline }} · {{ summary.flight.flightNumber }}</template>
-          <template v-else>—</template>
+          <template v-else>-</template>
         </dd>
       </div>
       <div class="sum__param">
         <dt>Отель</dt>
-        <dd>{{ summary.hotel ? summary.hotel.name : '—' }}</dd>
+        <dd>{{ summary.hotel ? summary.hotel.name : '-' }}</dd>
       </div>
       <div class="sum__param">
         <dt>Номер и питание</dt>
@@ -105,7 +105,7 @@ function fixConflict(id: string) {
           <template v-if="summary.room || summary.mealPlan">
             {{ summary.room?.name ?? 'номер не выбран' }} · {{ summary.mealPlan?.name ?? 'питание не выбрано' }}
           </template>
-          <template v-else>—</template>
+          <template v-else>-</template>
         </dd>
       </div>
       <div class="sum__param">
@@ -114,7 +114,7 @@ function fixConflict(id: string) {
           <template v-if="summary.extras.length">
             {{ summary.extras.map((e) => e.name).join(', ') }}
           </template>
-          <template v-else>—</template>
+          <template v-else>-</template>
         </dd>
       </div>
     </dl>
@@ -145,7 +145,7 @@ function fixConflict(id: string) {
         <h3 id="price-heading" class="sum__subtitle">Стоимость</h3>
       </div>
 
-      <p v-if="!hasItems" class="sum__empty">Добавьте транспорт и отель — здесь появится расчёт.</p>
+      <p v-if="!hasItems" class="sum__empty">Добавьте транспорт и отель - здесь появится расчёт.</p>
 
       <template v-else>
         <button

@@ -91,7 +91,7 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
     if (destination) {
       config.destinationId = destination.id
     } else {
-      warnings.push('Неизвестное направление в ссылке — выберите его заново.')
+      warnings.push('Неизвестное направление в ссылке - выберите его заново.')
     }
   }
 
@@ -100,15 +100,15 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
   const fromValid = rawFrom && isValidISODate(rawFrom)
   const toValid = rawTo && isValidISODate(rawTo)
 
-  if (rawFrom && !fromValid) warnings.push('Некорректная дата заезда в ссылке — оставлена дата по умолчанию.')
-  if (rawTo && !toValid) warnings.push('Некорректная дата выезда в ссылке — оставлена дата по умолчанию.')
+  if (rawFrom && !fromValid) warnings.push('Некорректная дата заезда в ссылке - оставлена дата по умолчанию.')
+  if (rawTo && !toValid) warnings.push('Некорректная дата выезда в ссылке - оставлена дата по умолчанию.')
 
   if (fromValid) config.startDate = rawFrom as string
   if (fromValid && toValid) {
     if (nightsBetween(config.startDate, rawTo as string) > 0) {
       config.endDate = rawTo as string
     } else {
-      warnings.push('Дата выезда в ссылке раньше даты заезда — выезд пересчитан.')
+      warnings.push('Дата выезда в ссылке раньше даты заезда - выезд пересчитан.')
       config.endDate = addDaysISO(config.startDate, 7)
     }
   } else if (fromValid) {
@@ -117,7 +117,7 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
   }
 
   if (config.startDate < todayISO()) {
-    warnings.push('Даты в ссылке уже в прошлом — выберите новые.')
+    warnings.push('Даты в ссылке уже в прошлом - выберите новые.')
   }
 
   const rawCity = params.get('c')
@@ -125,7 +125,7 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
     if (departureCities.some((city) => city.id === rawCity)) {
       config.departureCityId = rawCity
     } else {
-      warnings.push('Неизвестный город вылета в ссылке — оставлен по умолчанию.')
+      warnings.push('Неизвестный город вылета в ссылке - оставлен по умолчанию.')
     }
   }
 
@@ -152,7 +152,7 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
         }
       }
     } else {
-      warnings.push('Отель из ссылки не найден — выберите заново.')
+      warnings.push('Отель из ссылки не найден - выберите заново.')
     }
   }
 
@@ -167,19 +167,19 @@ export function decodeConfigFromSearch(search: string): DecodeResult {
         if (!config.destinationId) config.destinationId = flight.destinationId
       }
     } else {
-      warnings.push('Рейс из ссылки не найден — выберите заново.')
+      warnings.push('Рейс из ссылки не найден - выберите заново.')
     }
   }
 
   const rawRoom = params.get('r')
   if (rawRoom) {
     if (getRoomType(rawRoom)) config.roomTypeId = rawRoom
-    else warnings.push('Тип номера из ссылки не найден — выберите заново.')
+    else warnings.push('Тип номера из ссылки не найден - выберите заново.')
   }
   const rawMeal = params.get('m')
   if (rawMeal) {
     if (getMealPlan(rawMeal)) config.mealPlanId = rawMeal
-    else warnings.push('План питания из ссылки не найден — выберите заново.')
+    else warnings.push('План питания из ссылки не найден - выберите заново.')
   }
 
   const rawExtras = params.get('ex')

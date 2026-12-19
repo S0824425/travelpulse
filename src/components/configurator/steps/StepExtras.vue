@@ -33,12 +33,12 @@ const selectedCount = computed(() => props.store.config.value.extraIds.length)
   <StepSection
     :index="7"
     title="Дополнительные услуги"
-    description="Трансфер, экскурсии и страховка — можно выбрать несколько или пропустить"
+    description="Трансфер, экскурсии и страховка - можно выбрать несколько или пропустить"
     :complete="selectedCount > 0"
     :conflicted="store.summary.value.conflicts.some((c) => c.category === 'extras')"
   >
     <p v-if="!hasDestination" class="empty-state">
-      Выберите направление — тогда станут доступны услуги для этой поездки.
+      Выберите направление - тогда станут доступны услуги для этой поездки.
     </p>
 
     <p v-else-if="grouped.length === 0" class="empty-state">

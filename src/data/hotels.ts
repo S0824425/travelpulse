@@ -250,7 +250,7 @@ export const hotels: Hotel[] = [
     stars: 3,
     rating: 4.5,
     reviews: 204,
-    shortDescription: 'Ледяной лагерь — работает только зимой',
+    shortDescription: 'Ледяной лагерь - работает только зимой',
     pricePerNight: 3_900,
     available: [{ from: '2026-12-25', to: '2027-03-10' }],
     roomTypeIds: ['standard', 'superior'],

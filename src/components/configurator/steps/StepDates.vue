@@ -17,7 +17,7 @@ const errors = computed(() => {
   const list: string[] = []
   if (!startDate) list.push('Укажите дату заезда.')
   if (!endDate) list.push('Укажите дату выезда.')
-  if (startDate && startDate < today) list.push('Дата заезда уже прошла — выберите будущую дату.')
+  if (startDate && startDate < today) list.push('Дата заезда уже прошла - выберите будущую дату.')
   if (startDate && endDate && nightsBetween(startDate, endDate) === 0) {
     list.push('Дата выезда должна быть позже даты заезда.')
   }
@@ -109,7 +109,7 @@ const activePreset = computed(() => presets.find((p) => p.nights === nights.valu
       </div>
 
       <p v-if="isComplete" class="dates__summary" id="cfg-dates-help">
-        {{ formatFullDate(store.config.value.startDate) }} — {{ formatFullDate(store.config.value.endDate) }}
+        {{ formatFullDate(store.config.value.startDate) }} - {{ formatFullDate(store.config.value.endDate) }}
         · <strong>{{ nightsLabel(nights) }}</strong> для {{ store.config.value.guests }}
         {{ store.config.value.guests === 1 ? 'гостя' : 'гостей' }}
       </p>
