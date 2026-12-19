@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
+  base: '/travelpulse/',
   plugins: [vue()],
   resolve: {
     alias: {
@@ -11,8 +12,6 @@ export default defineConfig({
   },
   server: {
     watch: {
-      // Редакторы делают атомарные сохранения через временные каталоги;
-      // chokidar на Windows падает с EBUSY, если пытается следить за ними.
       ignored: ['**/*.tmpdir/**', '**/*.tmp', '**/dist/**'],
     },
   },
