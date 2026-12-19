@@ -1,12 +1,15 @@
 import type { Destination, DestinationId } from '@/types'
 
+const publicImage = (file: string) =>
+  `${import.meta.env.BASE_URL}images/${file}`
+
 export const destinations: Destination[] = [
   {
     id: 'paris',
     city: 'Париж',
     country: 'Франция',
     label: 'Франция, Париж',
-    image: '/images/paris.jpg',
+    image: publicImage('paris.jpg'),
     imageAlt: 'Замок Диснейленда в Париже',
     description: 'Диснейленд · экскурсии · шопинг',
     rating: 4.7,
@@ -17,7 +20,7 @@ export const destinations: Destination[] = [
     city: 'Рим',
     country: 'Италия',
     label: 'Италия, Рим',
-    image: '/images/rome.jpg',
+    image: publicImage('rome.jpg'),
     imageAlt: 'Колизей в Риме',
     description: 'Колизей · экскурсии · гастрономия',
     rating: 4.6,
@@ -28,7 +31,7 @@ export const destinations: Destination[] = [
     city: 'Бали',
     country: 'Индонезия',
     label: 'Индонезия, Бали',
-    image: '/images/bali.jpg',
+    image: publicImage('bali.jpg'),
     imageAlt: 'Скала Тана Лот на острове Бали',
     description: 'Tanah-Lot · экскурсии · пляжи',
     rating: 4.8,
@@ -39,7 +42,7 @@ export const destinations: Destination[] = [
     city: 'Иркутск',
     country: 'Россия',
     label: 'Россия, Иркутск',
-    image: '/images/olkhon.jpg',
+    image: publicImage('olkhon.jpg'),
     imageAlt: 'Скала на острове Ольхон, озеро Байкал',
     description: 'Ольхон · экскурсии · природа',
     rating: 4.5,
@@ -50,7 +53,7 @@ export const destinations: Destination[] = [
     city: 'Китай',
     country: 'Азия',
     label: 'Китай',
-    image: '/images/china.jpg',
+    image: publicImage('china.jpg'),
     imageAlt: 'Великая Китайская стена',
     description: 'The Great Wall · экскурсии · история',
     rating: 4.4,
@@ -61,7 +64,7 @@ export const destinations: Destination[] = [
     city: 'Дубай',
     country: 'ОАЭ',
     label: 'UAE, Дубай',
-    image: '/images/dubai.jpg',
+    image: publicImage('dubai.jpg'),
     imageAlt: 'Отель Burj Al Arab в Дубае',
     description: 'Burj Khalifa · экскурсии · шопинг',
     rating: 4.9,
